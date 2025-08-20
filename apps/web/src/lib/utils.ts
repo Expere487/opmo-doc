@@ -15,6 +15,6 @@ export function checkSession() {
   if (!session) {
     redirect("/login")
   }
-  return { session, isPending };
+  return { session: session.session, isPending, user: session.user };
 
 }

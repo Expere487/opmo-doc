@@ -30,19 +30,13 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Providers>
-          <SidebarProvider>
-            <AppSidebar />
-            <SidebarInset>
-            {children}
-            </SidebarInset>
-          </SidebarProvider>
-        </Providers>
-      </body>
-    </html>
+
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        {children}
+      </SidebarInset>
+    </SidebarProvider>
+
   );
 }

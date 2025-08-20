@@ -8,6 +8,7 @@ import {
   Home,
   Inbox,
   MessageCircleQuestion,
+  Router,
   Search,
   Settings2,
   Sparkles,
@@ -22,9 +23,14 @@ import { TeamSwitcher } from "@/components/team-switcher"
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar"
+import { authClient } from "@/lib/auth-client"
+import { NavUser } from "./nav-user"
+import { checkSession } from "@/lib/utils"
+import { redirect } from "next/navigation"
 
 // This is sample data.
 const data = {
@@ -258,6 +264,8 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { data: session } = authClient.useSession();
+  console.log(session);
   return (
     <Sidebar className="border-r-0" {...props}>
       <SidebarHeader>
@@ -269,6 +277,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavWorkspaces workspaces={data.workspaces} />
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
+      <SidebarFooter>
+        <NavUser user={{name: session?.user?.name as string ||"0", email: session?.user?.email as string, avatar: session?. user?.image as string}} />
+      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   )
