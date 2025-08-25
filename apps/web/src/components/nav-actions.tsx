@@ -14,6 +14,7 @@ import {
   Link,
   MoreHorizontal,
   Settings2,
+  Share,
   Star,
   Trash,
   Trash2,
@@ -107,8 +108,11 @@ export function NavActions() {
       <div className="text-muted-foreground hidden font-medium md:inline-block">
         Edit Oct 08
       </div>
-      <Button variant="ghost" size="icon" className="h-7 w-7">
-        <Star />
+      <Button variant="secondary" size="sm">
+        <Star /> Add Favorite
+      </Button>
+      <Button variant="secondary" size="sm">
+        <Share /> Share
       </Button>
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>

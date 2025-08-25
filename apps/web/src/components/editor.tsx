@@ -82,7 +82,7 @@ export function Editor({ content = "", onUpdate, placeholder = "Başlamak için 
   }
 
   const Toolbar = () => (
-    <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+    <div className="sticky top-0 z-10 bg-muted backdrop-blur supports-[backdrop-filter]:bg-muted/60 border-b mx-10 rounded-xl my-2">
       <div className="flex items-center gap-1 p-2 flex-wrap">
         {/* Heading buttons */}
         <Button
