@@ -62,14 +62,9 @@ export type Account = Prisma.AccountModel
  */
 export type Verification = Prisma.VerificationModel
 /**
- * Model Project
+ * Model documents
  * 
  */
-export type Project = Prisma.ProjectModel
-/**
- * Model Source
- * 
- */
-export type Source = Prisma.SourceModel
+export type documents = Prisma.documentsModel
 
 

@@ -22,6 +22,8 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { authClient } from "@/lib/auth-client"
+import { useQuery } from "@tanstack/react-query"
 
 export function NavFavorites({
   favorites,
@@ -33,17 +35,28 @@ export function NavFavorites({
   }[]
 }) {
   const { isMobile } = useSidebar()
-
+  const { data: session,isPending } = authClient.useSession();
+  const { data: documents } = useQuery({
+    queryKey: ["documents"],
+    queryFn: () => {
+        return fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/documents`,{
+            headers: {
+                "Authorization": `Bearer ${localStorage.getItem("bearer_token")}`
+            }
+        }).then((res) => res.json());
+    },
+  });
+  console.log(documents, "documents");
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
       <SidebarGroupLabel>Favorites</SidebarGroupLabel>
       <SidebarMenu>
-        {favorites.map((item) => (
+        {documents?.documents?.map((item:any) => (
           <SidebarMenuItem key={item.name}>
             <SidebarMenuButton asChild>
               <a href={item.url} title={item.name}>
                 <span>{item.emoji}</span>
-                <span>{item.name}</span>
+                <span>{item.document_name}</span>
               </a>
             </SidebarMenuButton>
             <DropdownMenu>

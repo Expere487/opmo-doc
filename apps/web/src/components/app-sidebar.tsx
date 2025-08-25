@@ -264,8 +264,7 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const { data: session } = authClient.useSession();
-  console.log(session);
+  const { data: session ,isPending} = authClient.useSession();
   return (
     <Sidebar className="border-r-0" {...props}>
       <SidebarHeader>
@@ -278,7 +277,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={{name: session?.user?.name as string ||"0", email: session?.user?.email as string, avatar: session?. user?.image as string}} />
+        {!isPending && (
+          <NavUser user={{name: session?.user?.name as string ||"0", email: session?.user?.email as string, avatar: session?. user?.image as string}} />
+        )}
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

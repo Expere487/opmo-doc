@@ -29,6 +29,7 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from "@/components/ui/sidebar"
+import { authClient } from "@/lib/auth-client"
 
 export function NavUser({
     user,
@@ -102,7 +103,13 @@ export function NavUser({
                             </DropdownMenuItem>
                         </DropdownMenuGroup>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => authClient.signOut({
+                            fetchOptions: {
+                                onSuccess: (ctx) => {
+                                    localStorage.removeItem("bearer_token");
+                                }
+                            }
+                        })}>
                             <LogOut />
                             Log out
                         </DropdownMenuItem>

@@ -9,10 +9,14 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 export default function Page() {
-  const { data: session } = authClient.useSession();
-  console.log(session);
+  const router = useRouter();
+  const { data: session,isPending } = authClient.useSession();
+  if (!session && !isPending) {
+    router.push("/login");
+  }
   return (
     <>
       <header className="flex h-14 shrink-0 items-center gap-2">
